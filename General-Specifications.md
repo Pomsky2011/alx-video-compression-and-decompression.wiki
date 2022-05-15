@@ -1,4 +1,4 @@
-How this algorithm works is it uses Delta Encoding to make the file simpler.
+How this algorithm works is it uses Delta Encoding to make the file simpler,
 
 Ex:
 
@@ -10,7 +10,7 @@ Delta Encoded:
 
 11111111 11111111
 
-Then it runs it through LZSS or Quick Ok Value (based off of Quick Ok Image by Dominic Szablewski) based off of which is smaller.
+then it runs it through LZSS or Quick Ok Value (based off of Quick Ok Image by Dominic Szablewski) based off of which is smaller.
 
 LZSS:
 
@@ -90,3 +90,55 @@ LZSS is Smaller
 
 Reducing 32 bits of video to 4 bits, or a 12.5% Shrink. With more size the Shrink rate would decrease more you'll find, yet it loses no data.
 
+
+Decompressing is possible too.
+
+Frame 1:
+
+    1 = 11111111
+
+1 = 11111111
+
+1 = 11111111
+
+Frame 2:
+
+    1 = 00001100
+
+1 = 00001100
+
+1 = 00001100
+
+Delta Decoding:
+
+11111111 = 10101010
+
+11111111 = 10101010
+
+00001100 = 00001000
+
+00001100 = 00001000
+
+Frame 1:
+
+1010101010101010
+
+Frame 2:
+
+0000100000001000
+
+Similarity decoder
+
+00001000 = NOT
+
+NOT 10101010 = 01010101
+
+NOT 10101010 = 01010101
+
+Frame 1:
+
+1010101010101010
+
+Frame 2:
+
+0101010101010101
