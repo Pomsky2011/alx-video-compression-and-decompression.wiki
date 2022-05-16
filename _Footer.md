@@ -1,1 +1,0 @@
-Delta Encoding & Decoding
