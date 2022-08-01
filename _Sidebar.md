@@ -1,4 +1,4 @@
 Here is where you can find links to each page.
 
-Compress:
+-Compress: https://github.com/Pomsky2011/alx-video-compression-and-decompression/wiki/Compress
     
